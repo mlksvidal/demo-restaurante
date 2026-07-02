@@ -1,0 +1,264 @@
+{
+  "project": "demo-restaurante",
+  "version": 1,
+  "schema_version": 2,
+  "created_at": "2026-06-29",
+  "inherits_from": "~/Documents/inkbrand-shared/inkbrand-design-system.json",
+
+  "_inheritance_note": "Paleta, tipografía, spacing, motion y breakpoints se heredan VERBATIM del design system Inkbrand. Este brand.json solo declara la identidad semántica de la marca, los assets_specs específicos de gastronomía y los prompt_ingredients para food photography dark cinematográfica. El theming entra por contenido e imágenes, no por paleta nueva.",
+
+  "identity": {
+    "name": "CRUDO",
+    "slogan": "Técnica sin disfraz.",
+    "tone": "austero, preciso, experimental — cocina como laboratorio orgánico",
+    "personality": ["austero", "honesto", "técnico", "sensorial", "experimental"],
+    "target": "comensales que leen el menú como si fuera una publicación de diseño — curiosos, urbanos, dispuestos a pagar por experiencia antes que por porción",
+    "voice": {
+      "formality": 2,
+      "complexity": 3,
+      "character": 2,
+      "emotion": 3,
+      "_note": "Hereda el vector de voz Inkbrand laboratorio. Aplicado a gastronomía: científico-sensorial, directo sin ser frío, técnico sin ser árido. Copy en minúsculas, puntos medios como separadores, verbos activos."
+    },
+    "chef": {
+      "name": "Valentina Casás",
+      "bio": "Formada en Mendoza y refinada en tres temporadas en el norte de España. Valentina trabaja sin máscaras: cada plato muestra el proceso, no lo oculta. Su cocina parte de producto local en estado crudo —literal y conceptual— y aplica técnica solo donde la naturaleza lo necesita."
+    }
+  },
+
+  "colors": {
+    "_source": "inkbrand-design-system.json — semantic_map verbatim",
+    "primary":    { "hex": "#3B4EFC", "var": "--color-process",    "use": "CTAs principales, precio destacado, tag de categoría activa" },
+    "secondary":  { "hex": "#7B2DFF", "var": "--color-transform",  "use": "hover states, detalles activos, indicador de disponibilidad" },
+    "accent":     { "hex": "#AAFF00", "var": "--color-result",     "use": "acento de impacto — nombre del plato firma, tag 'chef recomienda'" },
+    "neutral":    { "hex": "#0D0D14", "var": "--color-dark",       "use": "fondo de secciones oscuras, overlay de galería — modo dark es el modo primario para este restaurante" },
+    "text_dark":  { "hex": "#09090E", "var": "--color-text",       "use": "texto sobre fondos claros (fondo de menú impreso / versión light)" },
+    "text_light": { "hex": "#E4E4F2", "var": "--color-text-dark",  "use": "texto sobre fondos oscuros — modo primario de la UI" }
+  },
+
+  "typography": {
+    "_source": "inkbrand-design-system.json — typography verbatim",
+    "heading": {
+      "family": "Space Grotesk",
+      "weights": ["500", "600", "700"],
+      "source": "google_fonts",
+      "url": "https://fonts.google.com/specimen/Space+Grotesk",
+      "var": "--font",
+      "use": "nombre del restaurante, nombre de platos, headers de categoría"
+    },
+    "body": {
+      "family": "Manrope",
+      "weights": ["300", "400"],
+      "source": "google_fonts",
+      "url": "https://fonts.google.com/specimen/Manrope",
+      "var": "--font-sec",
+      "use": "descripción de platos, historia del chef, copy de reserva"
+    },
+    "accent": {
+      "family": "ui-monospace / SF Mono / Cascadia Code",
+      "weights": ["400"],
+      "source": "system",
+      "var": "--font-mono",
+      "use": "precios, numeración de sección, status de reserva, labels técnicos decorativos"
+    }
+  },
+
+  "typography_pair": {
+    "heading": "Space Grotesk",
+    "body": "Manrope",
+    "accent": "ui-monospace (system stack)",
+    "rationale": "hereda el par Inkbrand — funciona para gastronomía experimental: Space Grotesk da precisión industrial al nombre del plato, Manrope da calidez orgánica a la descripción, mono ancla los precios como datos técnicos"
+  },
+
+  "mood_vector": {
+    "editorial": 7,
+    "minimal": 6,
+    "luxury": 5,
+    "brutalist": 3,
+    "immersive": 6,
+    "playful": 0,
+    "retro": 0,
+    "industrial": 4,
+    "_note": "dark + editorial + inmersivo + levemente industrial = la voz 'laboratorio' aplicada a alta gastronomía. Nada de calidez genérica ni tipografía script."
+  },
+
+  "reference_ids": [],
+
+  "anti_patterns_HIGH": [
+    "NO tipografía script/caligráfica — ni para el nombre del plato ni para el chef",
+    "NO paleta cálida (beige, terracota, marrón) — el theming gastronómico entra por las imágenes, no por tokens nuevos",
+    "NO border-radius decorativo en cards de menú — flat/angular, filosofía Inkbrand",
+    "NO gradientes de texto agresivos — solo blobs de gradiente detrás del contenido con opacidad baja (0.05-0.10)",
+    "NO emojis en UI — usar iconos Lucide",
+    "NO copy genérico tipo 'bienvenidos a nuestra mesa' o 'sabores que enamoran' — voz laboratorio, directa",
+    "NO fondos blancos para el modo primario — dark mode (#060610) es el modo principal del restaurante",
+    "NO fotografías stock genéricas de comida — solo imágenes generadas por image-agent con los prompt_ingredients de este brand.json"
+  ],
+
+  "extraction_metadata": {
+    "source": "brand_textual",
+    "confidence": 95,
+    "figma_raster_detected": false,
+    "palette_hex_raw": ["#3B4EFC", "#7B2DFF", "#AAFF00", "#0D0D14", "#09090E", "#E4E4F2"],
+    "typography_inferred_confidence": 100,
+    "awesome_design_md_consulted": []
+  },
+
+  "asset_specs": {
+    "hero_plato_firma": {
+      "width": 1920,
+      "height": 1080,
+      "format": "PNG",
+      "variants": ["desktop_1920x1080", "mobile_768x1024"],
+      "description": "Plato emblema del chef, shot cenital, fondo negro de pizarra, iluminación lateral única, sin elementos de escenografía"
+    },
+    "food_photography_dark": {
+      "width": 1200,
+      "height": 900,
+      "format": "PNG",
+      "count": 8,
+      "description": "Serie de platos individuales — misma dirección de luz, fondo neutro muy oscuro (#060610), prop mínimo (pinza, cuchillo japonés, hierbas sin decorar)"
+    },
+    "ambiente": {
+      "width": 1920,
+      "height": 1080,
+      "format": "PNG",
+      "variants": ["salon_vacio", "mesa_montada"],
+      "description": "Interior del restaurante vacío o mesa montada — estética oscura industrial, luz de vela o spot puntual, sin personas"
+    },
+    "thumbnail_platos": {
+      "width": 600,
+      "height": 600,
+      "format": "PNG",
+      "count": 10,
+      "description": "Thumbs cuadrados para cards de menú — mismo set de la serie food_photography_dark, recortados 1:1"
+    },
+    "og_image": {
+      "width": 1200,
+      "height": 630,
+      "format": "PNG",
+      "description": "OG/Twitter card — nombre CRUDO centrado sobre plato firma en dark, tagline en mono debajo"
+    }
+  },
+
+  "prompt_ingredients": {
+    "style_tags": [
+      "dark food photography",
+      "cinematic lighting",
+      "moody restaurant",
+      "editorial gastronomy",
+      "single light source",
+      "black slate background",
+      "minimal food styling",
+      "fine dining argentina",
+      "chef's table",
+      "raw ingredients",
+      "organic textures",
+      "high contrast",
+      "film noir aesthetic applied to cuisine"
+    ],
+    "photo_style": "dark cinematic food photography — single off-axis light source, deep shadows, near-black background, minimal props (Japanese knife, natural herb, ceramic plate), no food styling flourishes, composition cenital or 3/4, grain texture, no HDR, no artificial vibrancy",
+    "logo_style": "wordmark CRUDO in Space Grotesk 700, all caps, letter-spacing tight, monochrome white over black — no icon, no decoration, no tagline in logo lockup",
+    "avoid_global": "watermark, text overlay, logo, UI elements, borders, frame, cartoon, 3D render, bright backgrounds, warm tones, table decoration, candles, people, hands, fake bokeh, oversaturated colors, cheerful food photography, food emojis"
+  },
+
+  "menu_content": {
+    "_note": "Contenido mock para el demo. 4 categorías, 10 platos, precios ARS.",
+    "categories": [
+      {
+        "id": "entradas",
+        "label": "entradas · apertura",
+        "tag_color": "process",
+        "items": [
+          {
+            "name": "Tierra de remolacha",
+            "description": "remolacha ahumada en frío · polvo de aceituna negra · aceite de yuzu · micro cilantro",
+            "price_ars": 5800,
+            "tag": null
+          },
+          {
+            "name": "Médula con masa madre",
+            "description": "hueso de tuétano asado · tostada de masa madre de nuez · escamas de sal negra · romero fresco",
+            "price_ars": 7200,
+            "tag": "chef recomienda"
+          },
+          {
+            "name": "Crudo de corvina",
+            "description": "corvina fresca en láminas · leche de tigre de malbec · papa aireada · ají andino encurtido",
+            "price_ars": 8400,
+            "tag": null
+          }
+        ]
+      },
+      {
+        "id": "principales",
+        "label": "principales · núcleo",
+        "tag_color": "transform",
+        "items": [
+          {
+            "name": "Cabrito de la cordillera",
+            "description": "cabrito de productor local asado a baja temperatura 18hs · chimichurri seco · papas andinas aplastadas · jugo reducido de sus huesos",
+            "price_ars": 18500,
+            "tag": "chef recomienda"
+          },
+          {
+            "name": "Hongos del Pehuén",
+            "description": "hongos silvestres salteados a fuego vivo · espuma de piñón · manteca de hierbas nativas · caldo de kombu",
+            "price_ars": 14200,
+            "tag": "vegetariano"
+          },
+          {
+            "name": "Trucha del Diamante",
+            "description": "trucha del Río Diamante curada 4hs en sal y azúcar · puré ahumado de coliflor · beurre blanc de manzana verde · huevas de trucha",
+            "price_ars": 16800,
+            "tag": null
+          },
+          {
+            "name": "Costillar de vaca vieja",
+            "description": "costillar madurado 45 días · salsa de tuétano y malbec · cebolla de verdeo carbonizada · papa soufflé",
+            "price_ars": 22000,
+            "tag": null
+          }
+        ]
+      },
+      {
+        "id": "postres",
+        "label": "postres · cierre",
+        "tag_color": "result",
+        "items": [
+          {
+            "name": "Chocolate negro del NOA",
+            "description": "ganache de cacao salteño 72% · tierra de café · helado de caramelo amargo · sal en escamas",
+            "price_ars": 5200,
+            "tag": null
+          },
+          {
+            "name": "Damasco en tres estados",
+            "description": "damasco fresco · damasco fermentado · sorbete de damasco ahumado · aceite de oliva virgen · flores de tomillo",
+            "price_ars": 4800,
+            "tag": "estacional"
+          }
+        ]
+      },
+      {
+        "id": "maridaje",
+        "label": "maridaje · proceso",
+        "tag_color": "process",
+        "items": [
+          {
+            "name": "Maridaje de temporada",
+            "description": "selección de 4 vinos de bodegas boutique de San Rafael · copa por copa · presentados por copa con nota técnica en tarjeta",
+            "price_ars": 12000,
+            "tag": "por servicio"
+          },
+          {
+            "name": "Sin alcohol — serie herbal",
+            "description": "3 preparaciones sin alcohol con hierbas nativas · macerados fríos · soda artesanal de flores · fermentado de manzana",
+            "price_ars": 7500,
+            "tag": null
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+# CRUDO — Restaurante de Autor
+
+> Restaurante de cocina experimental en San Rafael, Mendoza, Argentina.
+
+## Identidad
+
+- **Nombre**: CRUDO
+- **Tagline**: Técnica sin disfraz.
+- **Chef**: Valentina Casás
+- **Tipo**: Restaurante de autor / cocina experimental
+- **Ubicación**: San Rafael, Mendoza, Argentina
+
+## Servicio
+
+- Menú de temporada con ingredientes de producto local
+- 4 categorías: entradas, principales, postres, maridaje
+- Reserva de mesa online
+- Martes a domingo: almuerzo 12:00–15:30 y cena 19:30–23:00
+
+## Contacto
+
+- Instagram: @crudo.sanrafael
+- Email: reservas@crudo.com.ar
+- Dirección: San Martín 1420, San Rafael, Mendoza
+
+## Diseño web
+
+Diseñado por [Inkbrand](https://inkbrand.com.ar) — Agencia de diseño web, San Rafael, Mendoza.

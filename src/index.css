@@ -1,0 +1,434 @@
+/*
+ * index.css — Demo Restaurante CRUDO
+ * Punto de entrada CSS. Importa tokens Inkbrand y define @theme de Tailwind v4.
+ */
+
+@import './styles/inkbrand-tokens.css';
+
+@import "tailwindcss";
+
+/* ============================================================
+   TAILWIND v4 — @theme
+   Registra los tokens Inkbrand como utilidades Tailwind.
+   ============================================================ */
+@theme {
+  /* --- Colores dinámicos (via CSS vars — adaptan dark/light) --- */
+  --color-bg:           var(--color-bg);
+  --color-surface:      var(--color-surface);
+  --color-text:         var(--color-text);
+  --color-muted:        var(--color-muted);
+  --color-border:       var(--color-border);
+  --color-dark:         var(--color-dark);
+
+  /* Tri-color eléctrico (dinámico) */
+  --color-process:      var(--color-process);
+  --color-transform:    var(--color-transform);
+  --color-result:       var(--color-result);
+
+  /* --- Colores fijos --- */
+  --color-ink-dark:      #0D0D14;
+  --color-ink-darker:    #060610;
+  --color-ink-surface:   #0E0E1E;
+  --color-ink-light:     #F7F7FC;
+  --color-ink-process:   #3B4EFC;
+  --color-ink-transform: #7B2DFF;
+  --color-ink-result:    #AAFF00;
+  --color-text-light:    #E4E4F2;
+  --color-text-dark:     #09090E;
+
+  /* --- Tipografía --- */
+  --font-family-sans:  'Space Grotesk', system-ui, sans-serif;
+  --font-family-body:  'Manrope', system-ui, sans-serif;
+  --font-family-mono:  ui-monospace, 'SF Mono', 'Cascadia Code', 'Fira Code', monospace;
+
+  /* Escala tipográfica fluida */
+  --font-size-xs:   clamp(0.65rem, 2vw,   0.78rem);
+  --font-size-sm:   clamp(0.8rem,  2.5vw, 0.95rem);
+  --font-size-base: clamp(0.95rem, 3vw,   1.1rem);
+  --font-size-lg:   clamp(1.1rem,  3.5vw, 1.4rem);
+  --font-size-xl:   clamp(1.4rem,  4vw,   2rem);
+  --font-size-2xl:  clamp(1.7rem,  5vw,   3.2rem);
+  --font-size-hero: clamp(2.8rem,  12vw,  8.5rem);
+
+  /* --- Spacing fluido --- */
+  --spacing-xs:      clamp(6px,  1.5vw, 8px);
+  --spacing-sm:      clamp(12px, 3vw,  16px);
+  --spacing-md:      clamp(20px, 5vw,  32px);
+  --spacing-lg:      clamp(36px, 8vw,  64px);
+  --spacing-xl:      clamp(56px, 10vw, 120px);
+  --spacing-2xl:     clamp(72px, 14vw, 200px);
+  --spacing-gutter:  clamp(16px, 5vw,  48px);
+
+  /* --- Border radius --- */
+  --radius-none: 0px;
+  --radius-nav:  10px;
+  --radius-pill: 100px;
+
+  /* --- Breakpoints (Inkbrand) --- */
+  --breakpoint-sm:  480px;
+  --breakpoint-md:  768px;
+  --breakpoint-lg:  1024px;
+  --breakpoint-xl:  1280px;
+  --breakpoint-2xl: 1440px;
+
+  /* --- Z-index scale --- */
+  --z-index-base:     0;
+  --z-index-raised:   10;
+  --z-index-dropdown: 1000;
+  --z-index-sticky:   1010;
+  --z-index-overlay:  1020;
+  --z-index-modal:    1030;
+  --z-index-toast:    1090;
+
+  /* --- Easing --- */
+  --ease-smooth:  cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-organic: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* --- Keyframe animations --- */
+  --animate-blob-a:   blob-drift-a 28s ease-in-out infinite;
+  --animate-blob-b:   blob-drift-b 34s ease-in-out infinite;
+  --animate-fade-up:  fadeInUp 0.7s var(--ease-smooth) forwards;
+  --animate-clip-up:  clipRevealUp 0.9s var(--ease-smooth) forwards;
+}
+
+/* ============================================================
+   KEYFRAMES
+   ============================================================ */
+@keyframes blob-drift-a {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%       { transform: translate(5px, -5px) scale(1.02); }
+  66%       { transform: translate(-3px, 4px) scale(0.98); }
+}
+
+@keyframes blob-drift-b {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  40%       { transform: translate(-5px, 3px) scale(1.03); }
+  70%       { transform: translate(4px, -4px) scale(0.97); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes clipRevealUp {
+  from { clip-path: inset(0 0 100% 0); }
+  to   { clip-path: inset(0 0 0% 0); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes pulseResult {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* ============================================================
+   RESET + BASE
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-padding-top: var(--scroll-pad-top);
+}
+
+:where(button):focus:not(:focus-visible) {
+  outline: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-process);
+  outline-offset: 3px;
+}
+
+body {
+  font-family: var(--font);
+  font-size: var(--t-base);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+img, video {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ============================================================
+   PREFERS-REDUCED-MOTION
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================================
+   UTILIDADES CUSTOM
+   ============================================================ */
+
+/* Contenedor con max-width Inkbrand */
+.wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Glassmorphism navbar scrolleada.
+   Fallback sin @supports: background opaco suficientemente denso.
+   Con soporte: blur(20px) + saturate(1.3) para efecto glass real. */
+.glass {
+  background: rgba(6, 6, 16, 0.88);
+  border-bottom: 1px solid var(--color-border);
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .glass {
+    background: rgba(6, 6, 16, 0.72);
+    backdrop-filter: blur(20px) saturate(1.3);
+    -webkit-backdrop-filter: blur(20px) saturate(1.3);
+  }
+}
+
+/* Overlay sobre imagen hero */
+.overlay-hero {
+  background: linear-gradient(
+    to bottom,
+    rgba(6, 6, 16, 0.20) 0%,
+    rgba(6, 6, 16, 0.40) 50%,
+    rgba(6, 6, 16, 0.92) 100%
+  );
+}
+
+/* Skip link accesibilidad */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 1rem;
+  z-index: var(--z-toast);
+  padding: 0.75rem 1.5rem;
+  background: var(--color-process);
+  color: #fff;
+  font-weight: 600;
+  border-radius: 0 0 4px 4px;
+  transition: top 0.2s;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* Número de sección decorativo mono */
+.section-number {
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--color-muted);
+}
+
+/* Status line mono */
+.status-line {
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  color: rgba(228, 228, 242, 0.62);
+  letter-spacing: 0.05em;
+}
+
+/* GSAP helpers — estado inicial */
+.clip-hidden {
+  clip-path: inset(0 0 100% 0);
+}
+
+.fade-hidden {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+/* Touch targets mínimos */
+.touch-target {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+/* Label/tag */
+.label-tag {
+  font-family: var(--font);
+  font-size: var(--t-xs);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Placeholder de imagen dark con label mono */
+.img-placeholder {
+  background-color: #0D0D14;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.img-placeholder::after {
+  content: attr(data-slot);
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  color: rgba(228, 228, 242, 0.25);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+}
+
+/* Shimmer accent text */
+.text-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--color-result) 0%,
+    #ffffff 50%,
+    var(--color-result) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s linear infinite;
+}
+
+/* Divider decorativo horizontal */
+.divider {
+  width: 100%;
+  height: 1px;
+  background: var(--color-border);
+}
+
+/* Tema transición */
+.theme-transition,
+.theme-transition *,
+.theme-transition *::before,
+.theme-transition *::after {
+  transition:
+    background-color var(--dur-theme) ease,
+    color           var(--dur-theme) ease,
+    border-color    var(--dur-theme) ease !important;
+}
+
+/* ============================================================
+   HERO BLOBS — difusos animados, gastronomía (ámbar · brasa)
+   Solo transform, aria-hidden en el markup, overflow:hidden
+   en el contenedor padre. Respeta prefers-reduced-motion.
+   ============================================================ */
+@keyframes blob-tier-a {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  30%       { transform: translate(3vw, -2vh) scale(1.08); }
+  60%       { transform: translate(-2vw, 3vh) scale(0.94); }
+}
+
+@keyframes blob-tier-b {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  40%       { transform: translate(-3vw, 2vh) scale(1.06); }
+  70%       { transform: translate(2vw, -3vh) scale(0.96); }
+}
+
+.hero-blob {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Blob A — ámbar cálido (evoca fuego, brasa) */
+.hero-blob--a {
+  width: clamp(280px, 42vw, 640px);
+  height: clamp(280px, 42vw, 640px);
+  background: radial-gradient(circle at center, rgba(255, 160, 60, 0.13) 0%, transparent 70%);
+  animation: blob-tier-a 26s ease-in-out infinite;
+}
+
+/* Blob B — cobre oscuro (profundidad, raíz) */
+.hero-blob--b {
+  width: clamp(220px, 34vw, 500px);
+  height: clamp(220px, 34vw, 500px);
+  background: radial-gradient(circle at center, rgba(180, 90, 30, 0.15) 0%, transparent 70%);
+  animation: blob-tier-b 34s ease-in-out infinite;
+  animation-delay: -14s;
+}
+
+/* ============================================================
+   CARD LIFT — hover micro-interacción para cards interactivas
+   translateY(-4px) + box-shadow + zoom imagen interna.
+   cubic-bezier(0.16,1,0.3,1) — exponential ease out.
+   ============================================================ */
+.card-lift {
+  transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.25s ease;
+  will-change: transform;
+}
+
+.card-lift:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(228, 228, 242, 0.05) inset;
+}
+
+/* Zoom de imagen al hover del card contenedor.
+   .lift-img es el wrapper div (overflow: hidden en ImagePlaceholder)
+   — el img interno hereda el scale y queda recortado. */
+.card-lift:hover .lift-img img {
+  transform: scale(1.04);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lift-img img {
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ============================================================
+   REVEAL ON SCROLL — estado inicial para IntersectionObserver
+   JS agrega .is-visible al entrar en viewport.
+   Estado inicial se aplica desde JS (no en markup estático)
+   para que el contenido sea visible sin JS.
+   ============================================================ */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger delays para grupos de elementos */
+.reveal-on-scroll:nth-child(2) { transition-delay: 60ms; }
+.reveal-on-scroll:nth-child(3) { transition-delay: 120ms; }
+.reveal-on-scroll:nth-child(4) { transition-delay: 180ms; }
+.reveal-on-scroll:nth-child(5) { transition-delay: 240ms; }

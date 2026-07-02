@@ -1,0 +1,253 @@
+/*
+ * inkbrand-tokens.css
+ * Sistema de tokens Inkbrand — extraídos verbatim de inkbrand.com.ar (:root inline CSS)
+ * Heredados 1:1 en demo-bodega-experiencia (Tierral).
+ * Portables: este archivo puede copiarse a cualquier demo de la tanda Inkbrand.
+ *
+ * Anti-patterns HIGH (NO violar):
+ *   - NO borgoña/terracota/dorado en paleta base — el tono bodega se logra por imágenes
+ *   - NO teal/cyan/azul SaaS genérico (#3B82F6)
+ *   - NO border-radius > 4px en cards o contenido
+ *   - NO grade uniforme shadow-sm en cards
+ *   - NO Inter/Roboto como tipografía display
+ */
+
+/* ============================================================
+   TIPOGRAFÍA — Self-hosted woff2 (latin subset, sin round-trip a Google)
+   Archivos en /public/fonts/ — actualizados 2026-06-28
+   ============================================================ */
+
+/* Space Grotesk — 1 archivo cubre todos los pesos (Google variable-style subset) */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('/fonts/space-grotesk-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Manrope — 1 archivo cubre todos los pesos (Google variable-style subset) */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url('/fonts/manrope-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ============================================================
+   :root — DARK por defecto (directiva Tierral + tanda demos)
+   ============================================================ */
+:root {
+  color-scheme: dark;
+
+  /* --- Colores base (dark mode — inkbrand dark tokens) --- */
+  --color-bg:        #060610;   /* fondo principal dark */
+  --color-text:      #E4E4F2;   /* texto principal dark */
+  --color-surface:   #0E0E1E;   /* cards / surfaces elevadas dark */
+  --color-dark:      #030308;   /* sección lab ultra-dark */
+  --color-muted:     rgba(228, 228, 242, 0.62); /* texto secundario dark — 0.62 → ratio ~4.8:1 sobre #060610 (WCAG AA) */
+  --color-border:    rgba(228, 228, 242, 0.08); /* bordes sutiles dark */
+
+  /* --- Tri-color eléctrico (shifted para dark) --- */
+  --color-process:   #5B6FFF;   /* azul eléctrico dark — shift luminosidad */
+  --color-transform: #9B50FF;   /* violeta dark */
+  --color-result:    #C8FF00;   /* lima neón dark — ligeramente más brillante */
+
+  /* --- Tokens de sección narrativa (mismo en light/dark — son fondos de sección) --- */
+  --color-dark-section: #0D0D14; /* hero, terroir, cierre emocional */
+
+  /* --- Tags con opacidad (heredados del sistema) --- */
+  --color-process-bg:   rgba(91, 111, 255, 0.10);
+  --color-process-bd:   rgba(91, 111, 255, 0.28);
+  --color-transform-bg: rgba(155, 80, 255, 0.10);
+  --color-transform-bd: rgba(155, 80, 255, 0.28);
+  --color-result-bg:    rgba(200, 255, 0, 0.12);
+  --color-result-bd:    rgba(200, 255, 0, 0.32);
+
+  /* --- Tipografía --- */
+  --font:      'Space Grotesk', system-ui, sans-serif;
+  --font-sec:  'Manrope', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', 'Fira Code', monospace;
+
+  /* --- Escala tipográfica fluida (clamp — verbatim de Inkbrand) --- */
+  --t-xs:   clamp(0.65rem, 2vw,   0.78rem);
+  --t-sm:   clamp(0.8rem,  2.5vw, 0.95rem);
+  --t-base: clamp(0.95rem, 3vw,   1.1rem);
+  --t-lg:   clamp(1.1rem,  3.5vw, 1.4rem);
+  --t-xl:   clamp(1.4rem,  4vw,   2rem);
+  --t-2xl:  clamp(1.7rem,  5vw,   3.2rem);
+  --t-hero: clamp(2.8rem,  12vw,  8.5rem);
+
+  /* --- Spacing fluido (clamp — verbatim de Inkbrand) --- */
+  --s-xs:   clamp(6px,  1.5vw, 8px);
+  --s-sm:   clamp(12px, 3vw,  16px);
+  --s-md:   clamp(20px, 5vw,  32px);
+  --s-lg:   clamp(36px, 8vw,  64px);
+  --s-xl:   clamp(56px, 10vw, 120px);
+  --s-2xl:  clamp(72px, 14vw, 200px);
+  --gutter: clamp(16px, 5vw,  48px);
+  --wrap:   1240px;
+
+  /* --- Border radius (angular en contenido, pill en interactivos) --- */
+  --pill:   100px;
+  --radius-nav: 10px; /* hamburger, drawer items */
+
+  /* --- Motion (Inkbrand — Tierral = duraciones más lentas, mood contemplativo) --- */
+  --ease-smooth:  cubic-bezier(0.16, 1, 0.3, 1);   /* curva exponencial suave */
+  --ease-organic: cubic-bezier(0.34, 1.56, 0.64, 1); /* spring leve */
+
+  --dur-fast:    200ms;   /* hover rápido */
+  --dur-mid:     350ms;   /* transiciones de estado */
+  --dur-reveal:  900ms;   /* hero reveal (Tierral: más lento que Inkbrand 720ms) */
+  --dur-scroll:  700ms;   /* scroll entrance (Tierral: 600-800ms) */
+  --dur-stagger: 60ms;    /* delay entre items en cascade */
+  --dur-theme:   450ms;   /* theme toggle */
+  --dur-parallax-scrub: 1; /* GSAP ScrollTrigger scrub value */
+
+  /* --- Layout --- */
+  --scroll-pad-top: 5.5rem; /* compensa navbar sticky en anchor links */
+  --nav-height:     72px;
+
+  /* --- Z-index scale (centralizada) --- */
+  --z-base:     0;
+  --z-raised:   10;
+  --z-dropdown: 1000;
+  --z-sticky:   1010;
+  --z-overlay:  1020;
+  --z-modal:    1030;
+  --z-toast:    1090;
+}
+
+/* ============================================================
+   LIGHT MODE OVERRIDE (opt-in con data-theme="light")
+   Para demos que lo requieran — Tierral usa dark por defecto
+   ============================================================ */
+[data-theme="light"] {
+  color-scheme: light;
+
+  --color-bg:      #F7F7FC;
+  --color-text:    #09090E;
+  --color-surface: #EEEEF6;
+  --color-dark:    #0D0D14;
+  --color-muted:   rgba(9, 9, 14, 0.38);
+  --color-border:  rgba(9, 9, 14, 0.08);
+
+  --color-process:   #3B4EFC;
+  --color-transform: #7B2DFF;
+  --color-result:    #AAFF00;
+
+  --color-process-bg:   rgba(59, 78, 252, 0.10);
+  --color-process-bd:   rgba(59, 78, 252, 0.28);
+  --color-transform-bg: rgba(123, 45, 255, 0.10);
+  --color-transform-bd: rgba(123, 45, 255, 0.28);
+  --color-result-bg:    rgba(170, 255, 0, 0.12);
+  --color-result-bd:    rgba(170, 255, 0, 0.32);
+}
+
+/* Seguir preferencia del OS si no hay override manual */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    color-scheme: light;
+
+    --color-bg:      #F7F7FC;
+    --color-text:    #09090E;
+    --color-surface: #EEEEF6;
+    --color-muted:   rgba(9, 9, 14, 0.38);
+    --color-border:  rgba(9, 9, 14, 0.08);
+
+    --color-process:   #3B4EFC;
+    --color-transform: #7B2DFF;
+    --color-result:    #AAFF00;
+
+    --color-process-bg:   rgba(59, 78, 252, 0.10);
+    --color-process-bd:   rgba(59, 78, 252, 0.28);
+    --color-transform-bg: rgba(123, 45, 255, 0.10);
+    --color-transform-bd: rgba(123, 45, 255, 0.28);
+    --color-result-bg:    rgba(170, 255, 0, 0.12);
+    --color-result-bd:    rgba(170, 255, 0, 0.32);
+  }
+}
+
+/* ============================================================
+   PREFERS-REDUCED-MOTION — regla universal
+   Desactiva todas las transiciones y animaciones CSS.
+   GSAP lee esta misma media query via prefersReducedMotion helper.
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================================
+   SCROLL PADDING — compensa navbar sticky en anchors
+   ============================================================ */
+html {
+  scroll-padding-top: var(--scroll-pad-top);
+  scroll-behavior: smooth; /* Lenis lo sobreescribe en JS — esto es el fallback */
+}
+
+/* ============================================================
+   RESET + BASE GLOBAL
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Safari focus fix */
+:where(button):focus:not(:focus-visible) {
+  outline: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-process);
+  outline-offset: 3px;
+}
+
+body {
+  font-family: var(--font);
+  font-size: var(--t-base);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+img, video {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Transición de theme (clase temporal aplicada por JS durante el toggle) */
+.theme-transition,
+.theme-transition *,
+.theme-transition *::before,
+.theme-transition *::after {
+  transition:
+    background-color var(--dur-theme) ease,
+    color           var(--dur-theme) ease,
+    border-color    var(--dur-theme) ease,
+    fill            var(--dur-theme) ease,
+    stroke          var(--dur-theme) ease !important;
+}

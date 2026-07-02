@@ -1,0 +1,16 @@
+{
+  "name": "CRUDO Restaurante",
+  "short_name": "CRUDO",
+  "description": "Restaurante de autor · San Rafael, Mendoza",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#060610",
+  "theme_color": "#060610",
+  "icons": [
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Primary SEO -->
+    <title>CRUDO · Restaurante de Autor · San Rafael, Mendoza</title>
+    <meta name="description" content="Restaurante de autor en San Rafael, Mendoza. Cocina experimental de producto local. Chef Valentina Casás. Reservas disponibles." />
+    <link rel="canonical" href="https://inkbrand-crudo.vercel.app/" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="restaurant" />
+    <meta property="og:site_name" content="CRUDO" />
+    <meta property="og:title" content="CRUDO · Técnica sin disfraz · San Rafael, Mendoza" />
+    <meta property="og:description" content="Restaurante de autor en San Rafael, Mendoza. Cocina experimental de producto local. Chef Valentina Casás." />
+    <meta property="og:url" content="https://inkbrand-crudo.vercel.app/" />
+    <meta property="og:image" content="https://inkbrand-crudo.vercel.app/assets/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="es_AR" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CRUDO · Técnica sin disfraz" />
+    <meta name="twitter:description" content="Restaurante de autor en San Rafael, Mendoza." />
+    <meta name="twitter:image" content="https://inkbrand-crudo.vercel.app/assets/og-image.jpg" />
+
+    <!-- Favicon placeholder (se reemplazará con logo-agent) -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- PWA manifest -->
+    <link rel="manifest" href="/manifest.json" />
+
+    <!-- Apple Web App -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="theme-color" content="#060610" />
+
+    <!-- Preconnect — no external font CDN (self-hosted) -->
+    <!-- Preconnect OSM para el mapa lazy -->
+    <link rel="preconnect" href="https://tile.openstreetmap.org" />
+    <link rel="dns-prefetch" href="https://tile.openstreetmap.org" />
+
+    <!-- Prefetch páginas probables (SPA anchor) -->
+    <link rel="prefetch" href="#menu" />
+    <link rel="prefetch" href="#reserva" />
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Restaurant",
+      "name": "CRUDO",
+      "description": "Restaurante de autor en San Rafael, Mendoza. Cocina experimental de producto local.",
+      "url": "https://inkbrand-crudo.vercel.app",
+      "image": "https://inkbrand-crudo.vercel.app/assets/hero.webp",
+      "priceRange": "$$$$",
+      "servesCuisine": ["Argentine", "Contemporary", "Experimental"],
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "San Martín 1420",
+        "addressLocality": "San Rafael",
+        "addressRegion": "Mendoza",
+        "addressCountry": "AR"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": -34.6177,
+        "longitude": -68.3301
+      },
+      "telephone": "+5426000000000",
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+          "opens": "12:00",
+          "closes": "15:30"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+          "opens": "19:30",
+          "closes": "23:00"
+        }
+      ],
+      "founder": {
+        "@type": "Person",
+        "name": "Valentina Casás",
+        "jobTitle": "Chef ejecutiva"
+      },
+      "sameAs": ["https://instagram.com/crudo.sanrafael"]
+    }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
